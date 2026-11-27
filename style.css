@@ -1,0 +1,163 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ffe1ed, #e8d9ff);
+    color: #444;
+}
+
+.container {
+    max-width: 650px;
+    margin: 20px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 5px 20px #00000018;
+}
+
+h1 {
+    color: #d63384;
+    font-size: 32px;
+}
+
+.subtitle {
+    color: #777;
+}
+
+.status {
+    padding: 10px;
+    margin: 15px 0;
+    border-radius: 10px;
+    background: #eee;
+    font-size: 13px;
+}
+
+.panel {
+    background: #fff4f8;
+    padding: 18px;
+    border-radius: 15px;
+    margin: 20px 0;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 9px;
+    font-size: 15px;
+}
+
+.input-group {
+    display: flex;
+    gap: 8px;
+}
+
+button {
+    border: none;
+    border-radius: 9px;
+    padding: 12px 18px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#addButton {
+    background: #d63384;
+    color: white;
+}
+
+.wheel-container {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    margin: 35px auto 20px;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: none;
+}
+
+.pointer {
+    position: absolute;
+    z-index: 2;
+    top: -22px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #e63946;
+    font-size: 38px;
+}
+
+.spin-button {
+    background: #28a745;
+    color: white;
+    font-size: 18px;
+    padding: 16px 25px;
+    width: 100%;
+}
+
+.spin-button:disabled,
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#result {
+    color: #d63384;
+    min-height: 35px;
+    margin-top: 25px;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+li {
+    padding: 12px;
+    margin: 7px 0;
+    background: white;
+    border-radius: 8px;
+}
+
+.reset-button {
+    background: #555;
+    color: white;
+    width: 100%;
+}
+
+.footer {
+    font-size: 12px;
+    color: #999;
+    margin-top: 25px;
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        padding: 15px;
+        margin: 5px auto;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    .input-group {
+        flex-direction: column;
+    }
+
+    .spin-button {
+        font-size: 16px;
+    }
+}

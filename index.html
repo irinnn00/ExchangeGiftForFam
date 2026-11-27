@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gift Wheel</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="container">
+        <h1>🎁 Gift Wheel</h1>
+        <p class="subtitle">Spin the wheel and pick someone to give a gift!</p>
+
+        <div class="status" id="connection">
+            Connecting to server...
+        </div>
+
+        <section class="panel">
+            <h3>Who is spinning?</h3>
+            <input id="spinnerName" placeholder="Enter your name">
+
+            <h3>Add Members</h3>
+            <div class="input-group">
+                <input id="memberInput" placeholder="Enter member name">
+                <button id="addButton">Add</button>
+            </div>
+        </section>
+
+        <section class="wheel-section">
+            <div class="wheel-container">
+                <div class="pointer">▼</div>
+                <canvas id="wheel" width="500" height="500"></canvas>
+            </div>
+
+            <button id="spinButton" class="spin-button">
+                🎯 SPIN THE WHEEL
+            </button>
+
+            <h2 id="result">Waiting for a spin...</h2>
+        </section>
+
+        <section class="panel">
+            <h3>👥 Remaining Members</h3>
+            <ul id="memberList"></ul>
+
+            <h3>🎁 Already Picked</h3>
+            <ul id="pickedList"></ul>
+        </section>
+
+        <button id="resetButton" class="reset-button">
+            Reset Game
+        </button>
+
+        <p class="footer">
+            Shared Gift Wheel | Made for Gift Giving ❤️
+        </p>
+    </main>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
