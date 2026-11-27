@@ -20,11 +20,13 @@ import {
 const firebaseConfig = {
   apiKey: "AIzaSyB93cPwPiS0OquWPAum4h7Fc0n77thgKb0",
   authDomain: "exchangegift-4da5a.firebaseapp.com",
+  databaseURL: "https://exchangegift-4da5a-default-rtdb.firebaseio.com",
   projectId: "exchangegift-4da5a",
   storageBucket: "exchangegift-4da5a.firebasestorage.app",
   messagingSenderId: "196493696230",
   appId: "1:196493696230:web:1900a80c680f9ddf31af27",
   measurementId: "G-ZYXHBK1L3V"
+  
 };
 
 
@@ -95,26 +97,12 @@ async function startGame() {
 
 // 4. REAL-TIME DATABASE LISTENER
 
-function listenToGame() {
-    onValue(gameRef, snapshot => {
-        const data = snapshot.val();
-
-        members = data?.remaining || [];
-        picked = data?.picked || {};
-
-        updateLists();
-
-        if (!spinning) {
-            drawWheel(members);
-        }
-    });
-}
-
-
-// 5. ADD MEMBER
 
 async function addMember() {
-    if (!connected || spinning) return;
+    if (!connected || spinning) {
+        alert("Please wait for the game to connect.");
+        return;
+    }
 
     const input = document.getElementById("memberInput");
     const name = input.value.trim();
@@ -126,38 +114,63 @@ async function addMember() {
 
     try {
         const result = await runTransaction(gameRef, current => {
-            if (!current) return;
 
-            const remaining = current.remaining || [];
-            const selected = current.picked || {};
+            // Initialize the game if the database is empty
+            const game = current || {
+                remaining: [],
+                picked: {}
+            };
 
+            const remaining = Array.isArray(game.remaining)
+                ? game.remaining : [];
+
+            const selected = game.picked || {};
+
+            // Check duplicate names
             const alreadyExists =
                 remaining.some(m =>
+                    typeof m === "string" &&
                     m.toLowerCase() === name.toLowerCase()
                 ) ||
                 Object.values(selected).some(p =>
+                    p.name &&
                     p.name.toLowerCase() === name.toLowerCase()
                 );
 
-            if (alreadyExists) return;
+            // Stop if name already exists
+            if (alreadyExists) {
+                return;
+            }
 
+            // Save the new member
             return {
-                ...current,
+                ...game,
                 remaining: [...remaining, name]
             };
         });
 
         if (!result.committed) {
-            alert("This name already exists or the game is unavailable.");
+            const data = result.snapshot.val();
+
+            if (data) {
+                alert("This member is already registered.");
+            } else {
+                alert("Could not save member. Please check Firebase.");
+            }
+
             return;
         }
 
         input.value = "";
 
     } catch (error) {
-        alert("Could not add member: " + error.message);
+        console.error("Add member error:", error);
+
+        alert("Firebase error: " + error.message);
     }
 }
+
+
 
 
 // 6. DRAW THE WHEEL
