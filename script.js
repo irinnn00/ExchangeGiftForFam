@@ -95,7 +95,29 @@ async function startGame() {
 }
 
 
+
 // 4. REAL-TIME DATABASE LISTENER
+
+function listenToGame() {
+    onValue(gameRef, (snapshot) => {
+        const data = snapshot.val();
+
+        members = data?.remaining || [];
+        picked = data?.picked || {};
+
+        updateLists();
+
+        if (!spinning) {
+            drawWheel(members);
+        }
+    }, (error) => {
+        console.error("Database listener error:", error);
+
+        document.getElementById("connection").textContent =
+            "Database error: " + error.message;
+    });
+}
+
 
 
 async function addMember() {
